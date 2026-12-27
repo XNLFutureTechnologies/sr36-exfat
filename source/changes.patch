@@ -1,0 +1,43 @@
+diff -ruN a/core.c b/core.c
+--- a/core.c	2019-10-29 09:35:05.000000000 +0100
++++ b/core.c	2026-12-27 23:48:22.603241291 +0100
+@@ -2333,8 +2333,7 @@
+ 	if (!ep)
+ 		return -EIO;
+ 
+-	if (fsi->fs_func->get_entry_attr(ep) & ATTR_READONLY)
+-		return -EPERM;
++	/* SystemR36: read-only protects what is IN the file, so it may still be renamed or moved */
+ 
+ 	/* check whether new dir is existing directory and empty */
+ 	if (new_inode) {
+@@ -2907,8 +2906,7 @@
+ 	if (!ep)
+ 		return -EIO;
+ 
+-	if (EXFAT_SB(sb)->fsi.fs_func->get_entry_attr(ep) & ATTR_READONLY)
+-		return -EPERM;
++	/* SystemR36: read-only protects what is IN the file, so it may still be deleted */
+ 
+ 	fs_set_vol_flags(sb, VOL_DIRTY);
+ 
+@@ -3138,8 +3136,7 @@
+ 	if (!ep)
+ 		return -EIO;
+ 
+-	if (EXFAT_SB(sb)->fsi.fs_func->get_entry_attr(ep) & ATTR_READONLY)
+-		return -EPERM;
++	/* SystemR36: a read-only folder may be deleted as well (it still has to be empty) */
+ 
+ 	clu_to_free.dir = fid->start_clu;
+ 	clu_to_free.size = ((fid->size-1) >> fsi->cluster_size_bits) + 1;
+diff -ruN a/version.h b/version.h
+--- a/version.h	2019-10-29 09:35:05.000000000 +0100
++++ b/version.h	2026-12-27 23:48:22.603805584 +0100
+@@ -7,5 +7,5 @@
+ 
+ #define EXFAT_BASE_VERSION	"2.2.0"
+ #define EXFAT_EXTRAVERSION	"3"
+-#define EXFAT_VARIANT		"arter97"
++#define EXFAT_VARIANT		"arter97-sr36"
+ #define EXFAT_VERSION		EXFAT_BASE_VERSION "-" EXFAT_EXTRAVERSION EXFAT_VARIANT

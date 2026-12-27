@@ -1,0 +1,45 @@
+====================================================================================================
+SystemR36 its exFAT kernel module
+====================================================================================================
+
+=====================
+ Manual Automated Installer
+=====================
+ Copy this entire directory and it's contents to the SD-card of your R36, then from a terminal
+ (either physically ON the R36 OR over ssh) run the following commands ON SystemR36 itself
+ while being in the same directory of these files:
+   1. chmod +x install.sh
+   2. sudo ./install.sh
+   3. sudo reboot
+
+ The module which came with your system is kept as exfat.ko.original in the same directory.
+
+=====================
+ Manual Installer
+=====================
+ From a terminal, while being in the same directory as this file:
+   1. cd usr/lib/modules/4.4.189/kernel/fs/exfat
+   2. sudo cp -n /usr/lib/modules/4.4.189/kernel/fs/exfat/exfat.ko /usr/lib/modules/4.4.189/kernel/fs/exfat/exfat.ko.original
+   3. sudo install -m 644 -o root -g root exfat.ko /usr/lib/modules/4.4.189/kernel/fs/exfat/exfat.ko
+   4. sudo depmod -a 4.4.189
+   5. sudo reboot
+
+=====================
+ Did it work?
+=====================
+ Run this command after the reboot: cat /sys/fs/exfat/version
+ You should see: FS Version 2.2.0-3arter97-sr36
+
+=====================
+ Going back
+=====================
+ This has to be done from a terminal ON the R36 or over ssh:
+   1. cd /usr/lib/modules/4.4.189/kernel/fs/exfat
+   2. sudo cp exfat.ko.original exfat.ko
+   3. sudo depmod -a 4.4.189
+   4. sudo reboot
+
+=====================
+ Fully Automatic Installer/Updater
+=====================
+ And to keep it simple, you can also just use Loft and download the sr36-exfat package.
